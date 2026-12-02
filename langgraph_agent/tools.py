@@ -44,9 +44,9 @@ def calculator(expression: str) -> str:
 @tool
 def current_datetime(utc_offset_hours: int = 5) -> str:
     """Get the current date and time for a given UTC offset in hours (default +5 for PKT)."""
-    tz = timezone(timedelta(hours=int(utc_offset_hours)))
-    now = datetime.now(tz)
-    return now.strftime("%A, %B %d, %Y at %I:%M %p (UTC%+d)")
+    offset = int(utc_offset_hours)
+    now = datetime.now(timezone(timedelta(hours=offset)))
+    return f"{now.strftime('%A, %B %d, %Y at %I:%M %p')} (UTC{offset:+d})"
 
 
 @tool
